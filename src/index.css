@@ -409,7 +409,6 @@ a {
   pointer-events: none;
 }
 
-.sb-collapse-btn,
 .sb-icon-btn {
   width: 30px;
   height: 30px;
@@ -423,25 +422,10 @@ a {
   transition: var(--theme-transition);
 }
 
-.sb-collapse-btn:hover,
 .sb-icon-btn:hover {
   background: var(--color-sidebar-hover);
   color: var(--color-text-primary);
   border-color: var(--color-primary);
-}
-
-/* Float collapse toggle neatly on rail edge when collapsed */
-.sb-desktop.collapsed .sb-collapse-btn {
-  position: absolute;
-  right: -13px;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 26px;
-  height: 26px;
-  border-radius: 50%;
-  background: var(--color-sidebar-surface);
-  box-shadow: var(--shadow-surface);
-  z-index: 25;
 }
 
 /* Sidebar Navigation */
@@ -526,7 +510,6 @@ a {
 }
 
 .sb-item:focus-visible,
-.sb-collapse-btn:focus-visible,
 .sb-footer-toggle:focus-visible,
 .sb-user-card:focus-visible,
 .sb-popover-item:focus-visible,
@@ -1331,6 +1314,51 @@ a {
 .field select.has-error:focus {
   border-color: var(--color-error);
   box-shadow: 0 0 0 3px var(--color-error-soft);
+}
+
+.input-password-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.field input.has-password-toggle {
+  padding-right: 42px;
+}
+
+.password-toggle-btn {
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--color-text-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.password-toggle-btn:hover:not(:disabled) {
+  background: var(--color-secondary-background);
+  color: var(--color-text-primary);
+}
+
+.password-toggle-btn:focus-visible {
+  outline: 2px solid var(--color-primary-ring);
+  outline-offset: 1px;
+  color: var(--color-text-primary);
+}
+
+.password-toggle-btn:disabled {
+  color: var(--color-text-disabled);
+  cursor: not-allowed;
 }
 
 .hint {

@@ -137,10 +137,7 @@ const AppSidebar = ({
         className={`sb-desktop ${collapsed ? "collapsed" : "expanded"}`.trim()}
         aria-label="Sidebar navigation"
       >
-        <SidebarHeader
-          collapsed={collapsed}
-          onToggleCollapse={onToggleCollapse}
-        />
+        <SidebarHeader />
 
         <SidebarNavigation
           groups={navigationConfig}
