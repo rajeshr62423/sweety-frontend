@@ -1,6 +1,6 @@
 import { jsPDF } from "jspdf";
 import autoTable from "jspdf-autotable";
-import { formatExportFilename } from "./CSVExporter";
+import { formatExportFilename, triggerBlobDownload } from "./CSVExporter";
 
 /**
  * Reusable professional PDF exporter using jsPDF + jspdf-autotable.
@@ -15,6 +15,7 @@ export function exportToPDF({
   subtitle = "",
   summarySections = [],
   orientation = "portrait",
+  autoDownload = true,
 }) {
   if (!Array.isArray(columns) || columns.length === 0) {
     throw new Error("No columns configured for PDF export.");
@@ -186,7 +187,23 @@ export function exportToPDF({
   }
 
   const fullFilename = formatExportFilename(filename, "pdf");
-  doc.save(fullFilename);
+  const blob = doc.output("blob");
 
-  return { ok: true, filename: fullFilename, rowCount: data.length };
+  if (!(blob instanceof Blob) || blob.size === 0) {
+    throw new Error("Unable to generate PDF document.");
+  }
+
+  if (autoDownload) {
+    triggerBlobDownload(blob, fullFilename);
+  }
+
+  return {
+    ok: true,
+    format: "pdf",
+    filename: fullFilename,
+    rowCount: data.length,
+    blob,
+    sizeBytes: blob.size,
+    mimeType: blob.type || "application/pdf",
+  };
 }

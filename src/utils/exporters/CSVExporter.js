@@ -29,8 +29,12 @@ export function formatExportFilename(baseName = "export", extension = "csv") {
     .toLowerCase()
     .replace(/[^a-z0-9-_]+/g, "_")
     .replace(/^_+|_+$/g, "") || "export";
-  const dateStamp = new Date().toISOString().slice(0, 10);
   const ext = String(extension).replace(/^\./, "");
+  // Avoid appending a second date stamp when baseName already ends with YYYY-MM-DD
+  if (/_\d{4}-\d{2}-\d{2}$/.test(safeBase)) {
+    return `${safeBase}.${ext}`;
+  }
+  const dateStamp = new Date().toISOString().slice(0, 10);
   return `${safeBase}_${dateStamp}.${ext}`;
 }
 
@@ -54,7 +58,37 @@ export function buildCsvString(data = [], columns = []) {
   return [headerLine, ...rowLines].join("\r\n");
 }
 
-export function exportToCSV({ data = [], columns = [], filename = "export" }) {
+export function formatFileSize(bytes) {
+  const num = Number(bytes);
+  if (!Number.isFinite(num) || num <= 0) return "0 B";
+  if (num < 1024) return `${num} B`;
+  if (num < 1024 * 1024) return `${(num / 1024).toFixed(1)} KB`;
+  return `${(num / (1024 * 1024)).toFixed(2)} MB`;
+}
+
+export function triggerBlobDownload(blob, filename) {
+  if (!(blob instanceof Blob) || blob.size === 0) {
+    throw new Error("Generated file is empty or invalid.");
+  }
+
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.setAttribute("download", filename);
+  link.style.display = "none";
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+export function exportToCSV({
+  data = [],
+  columns = [],
+  filename = "export",
+  autoDownload = true,
+}) {
   if (!Array.isArray(columns) || columns.length === 0) {
     throw new Error("No columns configured for CSV export.");
   }
@@ -66,17 +100,18 @@ export function exportToCSV({ data = [], columns = [], filename = "export" }) {
   const blob = new Blob([`\uFEFF${csvContent}`], {
     type: "text/csv;charset=utf-8;",
   });
-  const url = URL.createObjectURL(blob);
 
-  const link = document.createElement("a");
-  link.href = url;
-  link.setAttribute("download", fullFilename);
-  link.style.display = "none";
-  document.body.appendChild(link);
-  link.click();
-  document.body.removeChild(link);
+  if (autoDownload) {
+    triggerBlobDownload(blob, fullFilename);
+  }
 
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-
-  return { ok: true, filename: fullFilename, rowCount: data.length };
+  return {
+    ok: true,
+    format: "csv",
+    filename: fullFilename,
+    rowCount: data.length,
+    blob,
+    sizeBytes: blob.size,
+    mimeType: blob.type,
+  };
 }

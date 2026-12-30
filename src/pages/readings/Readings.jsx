@@ -354,7 +354,8 @@ const Readings = () => {
     []
   );
 
-  const handleExportReadings = async (format, scope) => {
+  const handleExportReadings = async (format, scope, options = {}) => {
+    const { autoDownload = false, onProgress, onStage } = options;
     const params = { count: "all", sort, order };
     if (scope === "filtered") {
       if (exactDate) {
@@ -367,17 +368,32 @@ const Readings = () => {
       if (searchQuery) params.search = searchQuery;
     }
 
-    const response = await axiosInstance.get("/readings", { params });
+    onStage?.("Fetching readings from server...");
+
+    const response = await axiosInstance.get("/readings", {
+      params,
+      timeout: 15000,
+      onDownloadProgress: (event) => {
+        if (event.total && event.total > 0) {
+          // Real transfer ratio capped below 100% until file generation completes
+          const ratio = Math.round((event.loaded / event.total) * 90);
+          onProgress?.(Math.min(90, ratio));
+        }
+      },
+    });
     const rows = Array.isArray(response.data?.data) ? response.data.data : [];
 
     if (format === "csv") {
+      onStage?.("Building Excel / CSV spreadsheet...");
       return exportToCSV({
         data: rows,
         columns: exportColumns,
         filename: "sweety_readings",
+        autoDownload,
       });
     }
 
+    onStage?.("Generating PDF document...");
     const subtitle =
       scope === "filtered" && hasAnyFilter
         ? `Filtered export (${rows.length} reading${rows.length === 1 ? "" : "s"})`
@@ -389,6 +405,7 @@ const Readings = () => {
       filename: "sweety_readings_report",
       title: "Blood Glucose Readings",
       subtitle,
+      autoDownload,
     });
   };
 
