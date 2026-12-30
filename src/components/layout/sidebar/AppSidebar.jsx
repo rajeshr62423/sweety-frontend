@@ -137,7 +137,10 @@ const AppSidebar = ({
         className={`sb-desktop ${collapsed ? "collapsed" : "expanded"}`.trim()}
         aria-label="Sidebar navigation"
       >
-        <SidebarHeader />
+        <SidebarHeader
+          collapsed={collapsed}
+          onToggleCollapse={onToggleCollapse}
+        />
 
         <SidebarNavigation
           groups={navigationConfig}
@@ -154,7 +157,6 @@ const AppSidebar = ({
           user={user}
           collapsed={collapsed}
           onOpenProfile={openProfile}
-          onToggleCollapse={onToggleCollapse}
         />
       </aside>
 

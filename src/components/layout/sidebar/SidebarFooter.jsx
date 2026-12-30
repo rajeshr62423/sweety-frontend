@@ -1,13 +1,10 @@
 import React from "react";
-import SidebarCollapseButton from "./SidebarCollapseButton";
 import SidebarTooltip from "./SidebarTooltip";
 
 const SidebarFooter = ({
   user,
   collapsed = false,
-  isMobileDrawer = false,
   onOpenProfile,
-  onToggleCollapse,
 }) => {
   const displayName = user?.name || user?.email || "User";
   const email = user?.email || "";
@@ -31,15 +28,6 @@ const SidebarFooter = ({
           </span>
         </button>
       </SidebarTooltip>
-
-      {!isMobileDrawer && (
-        <SidebarCollapseButton
-          collapsed={collapsed}
-          onClick={onToggleCollapse}
-          showLabel={!collapsed}
-          className="sb-footer-toggle"
-        />
-      )}
     </div>
   );
 };

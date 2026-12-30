@@ -1,10 +1,13 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import SweetyLogo from "../../common/SweetyLogo";
+import SidebarCollapseButton from "./SidebarCollapseButton";
 import SidebarIcon from "./SidebarIcon";
 
 const SidebarHeader = ({
+  collapsed = false,
   isMobileDrawer = false,
+  onToggleCollapse,
   onCloseMobile,
 }) => {
   return (
@@ -19,7 +22,7 @@ const SidebarHeader = ({
         <span className="sb-brand-text">Sweety</span>
       </Link>
 
-      {isMobileDrawer && (
+      {isMobileDrawer ? (
         <button
           type="button"
           className="sb-icon-btn"
@@ -29,6 +32,12 @@ const SidebarHeader = ({
         >
           <SidebarIcon name="x" size={18} />
         </button>
+      ) : (
+        <SidebarCollapseButton
+          collapsed={collapsed}
+          onClick={onToggleCollapse}
+          className="sb-collapse-btn"
+        />
       )}
     </div>
   );
