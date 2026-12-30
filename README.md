@@ -27,29 +27,47 @@ A complete React.js (JSX) frontend for **Sweety — Blood Glucose Tracker**, fea
 - **CSV & PDF Export:** Unified `ExportDropdown` with RFC 4180 UTF-8 CSV (BOM + formula-injection protection) and multi-page PDF with repeating headers, summary cards, and page numbers.
 - **Custom 404 Page:** `NotFoundPage` wired to `*` routes featuring a dynamically recolored Lottie animation synchronized with Light / Dark / System themes.
 
-## Getting Started
+## Getting Started (Full Stack)
 
-1. Install dependencies:
-   ```bash
-   npm install
-   ```
+Companion backend repository: [sweety-backend](https://github.com/rajeshr62423/sweety-backend)
 
-2. Configure the backend API URL in `.env` (copy from `.env.example`):
-   ```env
-   VITE_API_BASE_URL=http://localhost:5000/api
-   VITE_WITH_CREDENTIALS=true
-   ```
-   Keep `VITE_WITH_CREDENTIALS=true` so the browser sends and receives the backend's `HttpOnly` refresh-token cookie for Remember Me and silent token rotation.
+### 1. Set Up Database & Backend Server
 
-3. Start the dev server:
-   ```bash
-   npm run dev
-   ```
+```bash
+git clone https://github.com/rajeshr62423/sweety-backend.git
+cd sweety-backend
+npm install
+cp .env.example .env
+# Edit .env with your PostgreSQL DATABASE_URL and a strong JWT_SECRET
+npm run migrate     # Applies 001_initial_schema.sql and 002_refresh_tokens.sql
+npm run seed        # Seeds demo@sweety.test / Sweety123 with 10 sample readings
+npm run dev         # Starts API server on http://localhost:5000
+```
 
-4. Build for production:
-   ```bash
-   npm run build
-   ```
+### 2. Install & Run Frontend Client
+
+```bash
+npm install
+cp .env.example .env
+# Default .env.example values:
+#   VITE_API_BASE_URL=http://localhost:5000/api
+#   VITE_WITH_CREDENTIALS=true
+npm run dev         # Starts Vite dev server on http://localhost:5173
+```
+
+### 3. Run Tests & Production Build
+
+```bash
+# Backend tests (Jest + Supertest; set TEST_DATABASE_URL for isolated DB integration tests)
+cd sweety-backend
+npm test
+
+# Frontend production build
+cd sweety-frontend
+npm run build
+```
+
+Keep `VITE_WITH_CREDENTIALS=true` so the browser sends and receives the backend's `HttpOnly` refresh-token cookie for Remember Me and silent token rotation.
 
 ## Demo Account
 
@@ -111,6 +129,9 @@ Send the enum value in API payloads; the UI displays the friendly label:
 
 #### Responsive RTL Filter Drawer (Desktop)
 ![Sweety Filter Drawer](./screenshots/readings-filter-drawer.png)
+
+#### Export Status Dialog (`Export Ready` — Explicit Download)
+![Sweety Export Ready Dialog](./screenshots/export-ready-dialog.png)
 
 #### Global Header Quick Search Dialog (`Ctrl + K`)
 ![Sweety Quick Search Dialog](./screenshots/quick-search-dialog.png)
@@ -189,3 +210,20 @@ src/
 ├── index.css
 └── main.jsx
 ```
+
+## Notes
+
+### Assumptions
+- **Excel-compatible export format:** The spreadsheet export generates an RFC 4180 UTF-8 BOM `.csv` (with spreadsheet formula-injection protection) that opens cleanly in Microsoft Excel and Google Sheets without adding a heavy `.xlsx` runtime dependency.
+- **Target glucose range:** Reports classify readings into Low (`<70`), In Range (`70–140`), Elevated (`141–180`), and High (`>180 mg/dl`). Real values come solely from backend API responses (never mocked in production).
+- **Analytics window cap:** Trend/distribution charts request `count=all` from `/api/readings`, subject to the backend's configured safety limit (`MAX_COUNT_ALL_LIMIT=1000`).
+- **Password recovery UI:** `ForgotPassword` and `ResetPassword` screens demonstrate full layout and validation flow, while clearly informing users that email-based recovery APIs are not yet enabled on the backend.
+- **Browser security:** Only non-sensitive preferences (theme, sidebar collapsed state, expanded groups, remembered email, recent page searches) are stored in `localStorage`. Access tokens live strictly in memory; passwords are never stored.
+
+### What I'd Improve With More Time
+- **Code splitting:** Lazy-load heavy routes/libraries (`recharts`, `jspdf`, `lottie-react`) via `React.lazy()` to shrink the main Vite bundle below `500 kB`.
+- **Automated frontend tests:** Add Vitest + React Testing Library unit tests for Formik forms, Redux reducers, and analytics helpers, plus Playwright E2E tests in CI.
+- **ESLint & Prettier:** Configure linting and formatting checks across both repos as part of pre-commit / CI pipelines.
+- **Server-side analytics aggregation:** Move trend, meal-slot average, and time-in-range aggregations to dedicated SQL report endpoints so analytics remain fast beyond 1,000 readings.
+- **True `.xlsx` export option & custom target ranges:** Allow users to configure personalized target ranges (e.g., fasting vs post-meal) and optionally download native `.xlsx` workbooks.
+- **Email recovery & PWA support:** Wire real password-reset/verification emails and add offline-friendly logging cues.
