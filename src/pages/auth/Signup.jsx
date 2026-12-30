@@ -5,7 +5,6 @@ import { Link, useNavigate } from "react-router-dom";
 import Button from "../../components/common/Button";
 import Input from "../../components/common/Input";
 import FormikForm from "../../components/forms/FormikForm";
-import Header from "../../components/layout/Header";
 import { postSignupResponseClear } from "../../redux/auth/action";
 import { postSignupApi } from "../../redux/auth/api";
 import { signupSchema } from "../../validations/authSchema";
@@ -68,9 +67,7 @@ const Signup = () => {
   });
 
   return (
-    <>
-      <Header />
-      <main className="auth-wrap">
+    <main className="auth-wrap">
         <AuthHero />
 
         <section className="auth-card" aria-labelledby="signup-heading">
@@ -143,7 +140,6 @@ const Signup = () => {
           </p>
         </section>
       </main>
-    </>
   );
 };
 

@@ -1,0 +1,410 @@
+/* ==========================================================================
+   Sweety — Cinematic Brand Reveal Splash Screen (~3.45s total)
+   Pure SVG + GPU-friendly CSS motion graphics (zero GIFs/videos/spinners).
+   Uses centralized semantic theme tokens and Quicksand typography.
+   ========================================================================== */
+
+.bsplash {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: var(--color-background);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  cursor: pointer;
+  user-select: none;
+  opacity: 1;
+  transform: scale(1);
+  transition:
+    opacity 0.52s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.bsplash.bsplash-exit {
+  opacity: 0;
+  transform: scale(1.035);
+  pointer-events: none;
+}
+
+.bsplash-stage {
+  position: relative;
+  width: min(420px, 92vw);
+  height: min(420px, 92vw);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Ambient Orbital Rings & Converging Sparks */
+.bsplash-orbit-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.bsplash-ring-outer {
+  transform-origin: 210px 210px;
+  stroke-dashoffset: 1056;
+  opacity: 0;
+  animation:
+    bs-draw-outer 1.15s cubic-bezier(0.22, 1, 0.36, 1) 0.12s forwards,
+    bs-fade-ring 0.65s ease-out 2.05s forwards;
+}
+
+.bsplash-ring-accent {
+  transform-origin: 210px 210px;
+  stroke-dashoffset: 868;
+  opacity: 0;
+  animation:
+    bs-sweep-accent 1.25s cubic-bezier(0.65, 0, 0.35, 1) 0.08s forwards,
+    bs-fade-ring 0.5s ease-out 1.85s forwards;
+}
+
+.bsplash-shockwave {
+  transform-origin: 210px 210px;
+  opacity: 0;
+  transform: scale(0.65);
+  animation: bs-shockwave 0.95s cubic-bezier(0.16, 1, 0.3, 1) 1.72s forwards;
+}
+
+.bsplash-spark {
+  transform-origin: 210px 210px;
+  opacity: 0;
+  animation: bs-spark-converge 1.05s cubic-bezier(0.32, 0, 0.2, 1) forwards;
+}
+
+.bs-sp-1 { animation-delay: 0.05s; }
+.bs-sp-2 { animation-delay: 0.14s; }
+.bs-sp-3 { animation-delay: 0.22s; }
+.bs-sp-4 { animation-delay: 0.10s; }
+.bs-sp-5 { animation-delay: 0.18s; }
+
+/* Hero Droplet Mark */
+.bsplash-logo-hero {
+  position: relative;
+  width: clamp(132px, 34vw, 168px);
+  height: clamp(132px, 34vw, 168px);
+  transform-origin: center center;
+  animation: bs-hero-settle 1.45s cubic-bezier(0.22, 1, 0.36, 1) 0.25s both;
+  will-change: transform, opacity;
+}
+
+.bsplash-mark-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+
+.bsplash-drop-outline {
+  stroke-dashoffset: 480;
+  opacity: 0;
+  animation:
+    bs-outline-draw 0.85s cubic-bezier(0.65, 0, 0.35, 1) 0.28s forwards,
+    bs-outline-fade 0.38s ease-out 1.18s forwards;
+}
+
+.bsplash-drop-fill {
+  opacity: 0;
+  animation: bs-fill-in 0.2s ease-out 0.65s forwards;
+}
+
+.bsplash-ribbon-top {
+  transform-box: fill-box;
+  transform-origin: left top;
+  transform: translate(-36%, -32%);
+  animation: bs-ribbon-glide 0.72s cubic-bezier(0.22, 1, 0.36, 1) 0.68s forwards;
+}
+
+.bsplash-ribbon-mid {
+  transform-box: fill-box;
+  transform-origin: right bottom;
+  transform: translate(-28%, 36%);
+  animation: bs-ribbon-glide 0.78s cubic-bezier(0.22, 1, 0.36, 1) 0.82s forwards;
+}
+
+.bsplash-ribbon-lime {
+  transform-box: fill-box;
+  transform-origin: right bottom;
+  transform: translate(38%, 22%) scale(0.92);
+  animation: bs-ribbon-lime-lock 0.74s cubic-bezier(0.22, 1, 0.36, 1) 0.96s forwards;
+}
+
+.bsplash-trend-line {
+  stroke-dashoffset: 120;
+  animation: bs-trend-draw 0.62s cubic-bezier(0.22, 1, 0.36, 1) 1.32s forwards;
+}
+
+/* 4 Nodes converging & popping as trend line reaches each */
+.bsplash-node {
+  transform-box: fill-box;
+  transform-origin: center center;
+  opacity: 0;
+}
+
+.bs-n1 {
+  animation: bs-node-arrive-1 0.56s cubic-bezier(0.22, 1, 0.36, 1) 1.24s forwards;
+}
+
+.bs-n2 {
+  animation: bs-node-arrive-2 0.56s cubic-bezier(0.22, 1, 0.36, 1) 1.40s forwards;
+}
+
+.bs-n3 {
+  animation: bs-node-arrive-3 0.56s cubic-bezier(0.22, 1, 0.36, 1) 1.56s forwards;
+}
+
+.bs-n4 {
+  animation: bs-node-arrive-4 0.58s cubic-bezier(0.22, 1, 0.36, 1) 1.72s forwards;
+}
+
+/* Wordmark & Subtitle */
+.bsplash-wordmark {
+  margin-top: 10px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.bsplash-title-mask {
+  overflow: hidden;
+  padding: 2px 6px 4px;
+}
+
+.bsplash-title {
+  display: inline-flex;
+  font-family: var(--font-family-sans);
+  font-size: clamp(40px, 9vw, 54px);
+  font-weight: var(--fw-bold);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  color: var(--color-text-primary);
+}
+
+.bsplash-letter {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(108%);
+  animation: bs-letter-rise 0.56s cubic-bezier(0.22, 1, 0.36, 1) var(--letter-delay) forwards;
+}
+
+.bsplash-subtitle {
+  margin-top: 6px;
+  font-family: var(--font-family-sans);
+  font-size: clamp(10.5px, 2.5vw, 12.5px);
+  font-weight: var(--fw-semibold);
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+  letter-spacing: 0.48em;
+  padding-left: 0.48em;
+  opacity: 0;
+  transform: translateY(6px);
+  animation: bs-subtitle-in 0.62s cubic-bezier(0.22, 1, 0.36, 1) 2.22s forwards;
+}
+
+/* Keyframes */
+@keyframes bs-draw-outer {
+  0% {
+    stroke-dashoffset: 1056;
+    opacity: 0;
+    transform: rotate(-90deg) scale(0.84);
+  }
+  35% {
+    opacity: 0.85;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0.55;
+    transform: rotate(24deg) scale(1);
+  }
+}
+
+@keyframes bs-sweep-accent {
+  0% {
+    stroke-dashoffset: 868;
+    opacity: 0;
+    transform: rotate(-140deg) scale(0.76);
+  }
+  30% {
+    opacity: 1;
+  }
+  72% {
+    stroke-dashoffset: 240;
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0.6;
+    transform: rotate(120deg) scale(1);
+  }
+}
+
+@keyframes bs-fade-ring {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes bs-shockwave {
+  0% {
+    opacity: 0.72;
+    transform: scale(0.68);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2.15);
+  }
+}
+
+@keyframes bs-spark-converge {
+  0% {
+    opacity: 0;
+    transform: scale(1.2);
+  }
+  25% {
+    opacity: 0.9;
+  }
+  85% {
+    opacity: 0.65;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.18);
+  }
+}
+
+@keyframes bs-hero-settle {
+  0% {
+    opacity: 0;
+    transform: translateY(18px) scale(0.74) rotate(-8deg);
+  }
+  45% {
+    opacity: 1;
+    transform: translateY(-4px) scale(1.03) rotate(0deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotate(0deg);
+  }
+}
+
+@keyframes bs-outline-draw {
+  0% {
+    stroke-dashoffset: 480;
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+@keyframes bs-outline-fade {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes bs-fill-in {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes bs-ribbon-glide {
+  to {
+    transform: translate(0, 0);
+  }
+}
+
+@keyframes bs-ribbon-lime-lock {
+  to {
+    transform: translate(0, 0) scale(1);
+  }
+}
+
+@keyframes bs-trend-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes bs-node-arrive-1 {
+  0% { opacity: 0; transform: translate(-22px, 18px) scale(0.2); }
+  62% { opacity: 1; transform: translate(0, 0) scale(1.22); }
+  100% { opacity: 1; transform: translate(0, 0) scale(1); }
+}
+
+@keyframes bs-node-arrive-2 {
+  0% { opacity: 0; transform: translate(-10px, -22px) scale(0.2); }
+  62% { opacity: 1; transform: translate(0, 0) scale(1.22); }
+  100% { opacity: 1; transform: translate(0, 0) scale(1); }
+}
+
+@keyframes bs-node-arrive-3 {
+  0% { opacity: 0; transform: translate(12px, 24px) scale(0.2); }
+  62% { opacity: 1; transform: translate(0, 0) scale(1.22); }
+  100% { opacity: 1; transform: translate(0, 0) scale(1); }
+}
+
+@keyframes bs-node-arrive-4 {
+  0% { opacity: 0; transform: translate(22px, -20px) scale(0.2); }
+  62% { opacity: 1; transform: translate(0, 0) scale(1.28); }
+  100% { opacity: 1; transform: translate(0, 0) scale(1); }
+}
+
+@keyframes bs-letter-rise {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes bs-subtitle-in {
+  to {
+    opacity: 1;
+    letter-spacing: 0.34em;
+    padding-left: 0.34em;
+    transform: translateY(0);
+  }
+}
+
+/* Accessibility: crisp static brand frame under reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .bsplash-ring-outer,
+  .bsplash-ring-accent,
+  .bsplash-shockwave,
+  .bsplash-spark,
+  .bsplash-drop-outline {
+    display: none !important;
+  }
+
+  .bsplash-logo-hero,
+  .bsplash-drop-fill,
+  .bsplash-ribbon-top,
+  .bsplash-ribbon-mid,
+  .bsplash-ribbon-lime,
+  .bsplash-trend-line,
+  .bsplash-node,
+  .bsplash-letter,
+  .bsplash-subtitle {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    stroke-dashoffset: 0 !important;
+  }
+
+  .bsplash-subtitle {
+    letter-spacing: 0.34em;
+    padding-left: 0.34em;
+  }
+}

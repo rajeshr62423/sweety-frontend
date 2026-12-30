@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="Sweety">
+  <defs>
+    <clipPath id="sweety-mark-clip">
+      <path d="M100 18 C100 18, 162 84, 162 128 A62 62 0 1 1 38 128 C38 84, 100 18, 100 18 Z" />
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#sweety-mark-clip)">
+    <!-- White droplet interior backing -->
+    <rect x="0" y="0" width="200" height="200" fill="#FFFFFF" />
+
+    <!-- Upper charcoal cap -->
+    <path
+      d="M0 0 H200 V24
+         C166 50, 150 68, 134 72
+         C96 108, 50 100, 16 148
+         L0 148 Z"
+      fill="#1E2320"
+    />
+
+    <!-- Medium cool grey lower-left sweeping ribbon -->
+    <path
+      d="M28 178
+         C46 132, 86 132, 128 112
+         C156 98, 174 74, 186 48
+         L186 200 L28 200 Z"
+      fill="#666B63"
+    />
+
+    <!-- Right-hand vibrant electric lime curve (#e7fe55) -->
+    <path
+      d="M164 56
+         C164 114, 134 164, 76 196
+         L186 196 L186 56 Z"
+      fill="#E7FE55"
+    />
+
+    <!-- Rising diagonal glucose trend line -->
+    <path
+      d="M64 134 L88 112 L112 122 L138 86"
+      fill="none"
+      stroke="#1E2320"
+      stroke-width="7"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+
+    <!-- Four circular electric lime daily reading nodes -->
+    <circle cx="64" cy="134" r="8" fill="#E7FE55" stroke="#1E2320" stroke-width="4" />
+    <circle cx="88" cy="112" r="8" fill="#E7FE55" stroke="#1E2320" stroke-width="4" />
+    <circle cx="112" cy="122" r="8" fill="#E7FE55" stroke="#1E2320" stroke-width="4" />
+    <circle cx="138" cy="86" r="8" fill="#E7FE55" stroke="#1E2320" stroke-width="4" />
+  </g>
+</svg>

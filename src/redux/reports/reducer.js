@@ -12,6 +12,10 @@ const initialState = {
   getMonthlyReportLoading: false,
   getMonthlyReportData: null,
   getMonthlyReportError: null,
+
+  getAnalyticsLoading: false,
+  getAnalyticsData: [],
+  getAnalyticsError: null,
 };
 
 const reportsReducer = (state = initialState, action) => {
@@ -104,6 +108,36 @@ const reportsReducer = (state = initialState, action) => {
         ...state,
         getMonthlyReportData: null,
         getMonthlyReportError: null,
+      };
+
+    // Analytics Readings Range
+    case ReportsTypes.GET_ANALYTICS_READINGS_REQUEST:
+      return {
+        ...state,
+        getAnalyticsLoading: true,
+        getAnalyticsError: null,
+      };
+
+    case ReportsTypes.GET_ANALYTICS_READINGS_RESPONSE:
+      return {
+        ...state,
+        getAnalyticsLoading: false,
+        getAnalyticsData: Array.isArray(action.payload) ? action.payload : [],
+        getAnalyticsError: null,
+      };
+
+    case ReportsTypes.GET_ANALYTICS_READINGS_ERROR:
+      return {
+        ...state,
+        getAnalyticsLoading: false,
+        getAnalyticsError: action.payload,
+      };
+
+    case ReportsTypes.GET_ANALYTICS_READINGS_RESPONSE_CLEAR:
+      return {
+        ...state,
+        getAnalyticsData: [],
+        getAnalyticsError: null,
       };
 
     default:

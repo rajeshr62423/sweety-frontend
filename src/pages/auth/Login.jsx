@@ -1,12 +1,10 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect } from "react";
 import { useFormik } from "formik";
 import { useDispatch, useSelector } from "react-redux";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import Button from "../../components/common/Button";
 import Input from "../../components/common/Input";
-import Modal from "../../components/common/Modal";
 import FormikForm from "../../components/forms/FormikForm";
-import Header from "../../components/layout/Header";
 import { postLoginResponseClear } from "../../redux/auth/action";
 import { postLoginApi } from "../../redux/auth/api";
 import { getRememberedEmail, setRememberedEmail } from "../../utils/storage";
@@ -21,7 +19,6 @@ const Login = () => {
     (state) => state.auth
   );
 
-  const [forgotOpen, setForgotOpen] = useState(false);
   const rememberedEmail = getRememberedEmail();
   const redirectPath = location.state?.from?.pathname || "/readings";
 
@@ -56,6 +53,7 @@ const Login = () => {
         postLoginApi({
           email,
           password: values.password,
+          rememberMe: Boolean(values.rememberMe),
         })
       );
 
@@ -74,7 +72,6 @@ const Login = () => {
 
   return (
     <>
-      <Header />
       <main className="auth-wrap">
         <AuthHero />
 
@@ -126,13 +123,9 @@ const Login = () => {
                 <span>Remember me</span>
               </label>
 
-              <button
-                type="button"
-                className="link"
-                onClick={() => setForgotOpen(true)}
-              >
+              <Link to="/forgot-password" className="link">
                 Forgot password?
-              </button>
+              </Link>
             </div>
 
             <Button
@@ -153,27 +146,6 @@ const Login = () => {
           </p>
         </section>
       </main>
-
-      <Modal
-        isOpen={forgotOpen}
-        title="Password recovery"
-        onClose={() => setForgotOpen(false)}
-        titleId="forgot-password-title"
-      >
-        <div className="notice infobox">
-          Password reset is not available yet because the recovery API is not
-          connected.
-        </div>
-        <p className="muted" style={{ margin: "0 0 8px" }}>
-          Please contact your administrator or try again once password recovery
-          is enabled on the server.
-        </p>
-        <div className="modal-actions">
-          <Button variant="secondary" onClick={() => setForgotOpen(false)}>
-            Got it
-          </Button>
-        </div>
-      </Modal>
     </>
   );
 };

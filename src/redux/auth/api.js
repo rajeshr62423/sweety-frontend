@@ -1,6 +1,10 @@
-import axiosInstance from "../../services/axios";
+import axiosInstance, { performTokenRefresh } from "../../services/axios";
 import { extractApiError } from "../../utils/errorUtils";
-import { clearStoredToken, setStoredToken } from "../../utils/storage";
+import {
+  broadcastLogout,
+  clearStoredToken,
+  setStoredToken,
+} from "../../utils/storage";
 import {
   getMeError,
   getMeRequest,
@@ -20,13 +24,18 @@ function normalizeAuthPayload(data) {
   const root = data?.data && typeof data.data === "object" ? data.data : data;
   const user = root?.user ?? (root?.email ? root : null);
   const token = root?.token ?? root?.accessToken ?? data?.token ?? null;
-  return { user, token, raw: data };
+  const rememberMe = Boolean(root?.rememberMe);
+  return { user, token, rememberMe, raw: data };
 }
 
 export const postLoginApi = (payload) => async (dispatch) => {
   dispatch(postLoginRequest(payload));
   try {
-    const response = await axiosInstance.post("/auth/login", payload);
+    const response = await axiosInstance.post("/auth/login", {
+      email: payload.email,
+      password: payload.password,
+      rememberMe: Boolean(payload.rememberMe),
+    });
     const normalized = normalizeAuthPayload(response.data);
     if (normalized.token) {
       setStoredToken(normalized.token);
@@ -43,7 +52,12 @@ export const postLoginApi = (payload) => async (dispatch) => {
 export const postSignupApi = (payload) => async (dispatch) => {
   dispatch(postSignupRequest(payload));
   try {
-    const response = await axiosInstance.post("/auth/signup", payload);
+    const response = await axiosInstance.post("/auth/signup", {
+      name: payload.name,
+      email: payload.email,
+      password: payload.password,
+      rememberMe: Boolean(payload.rememberMe),
+    });
     const normalized = normalizeAuthPayload(response.data);
     if (normalized.token) {
       setStoredToken(normalized.token);
@@ -65,10 +79,12 @@ export const postLogoutApi = () => async (dispatch) => {
   try {
     const response = await axiosInstance.post("/auth/logout");
     clearStoredToken();
+    broadcastLogout();
     dispatch(postLogoutResponse(response.data));
     return { ok: true };
   } catch (error) {
     clearStoredToken();
+    broadcastLogout();
     const parsedError = extractApiError(error, "Signed out.");
     dispatch(postLogoutError(parsedError));
     return { ok: false, error: parsedError };
@@ -85,6 +101,35 @@ export const getMeApi = () => async (dispatch) => {
   } catch (error) {
     clearStoredToken();
     const parsedError = extractApiError(error, "Session expired. Please log in.");
+    dispatch(getMeError(parsedError));
+    return { ok: false, error: parsedError };
+  }
+};
+
+/**
+ * Restores authentication state on app startup / browser reopen by rotating the
+ * HttpOnly refresh cookie (persistent when Remember Me is enabled, session-only otherwise).
+ */
+export const bootstrapAuthApi = () => async (dispatch) => {
+  dispatch(getMeRequest());
+  try {
+    const data = await performTokenRefresh();
+    const normalized = normalizeAuthPayload(data);
+    if (normalized.token) {
+      setStoredToken(normalized.token);
+    }
+    if (normalized.user) {
+      dispatch(getMeResponse(normalized));
+      return { ok: true, data: normalized };
+    }
+
+    const meRes = await axiosInstance.get("/auth/me");
+    const meNormalized = normalizeAuthPayload(meRes.data);
+    dispatch(getMeResponse(meNormalized));
+    return { ok: true, data: meNormalized };
+  } catch (error) {
+    clearStoredToken();
+    const parsedError = extractApiError(error, "Not authenticated.");
     dispatch(getMeError(parsedError));
     return { ok: false, error: parsedError };
   }

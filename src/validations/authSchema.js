@@ -26,3 +26,19 @@ export const signupSchema = Yup.object({
     .oneOf([Yup.ref("password"), null], "Passwords do not match.")
     .required("Please confirm your password."),
 });
+
+export const forgotPasswordSchema = Yup.object({
+  email: Yup.string()
+    .trim()
+    .email("Please enter a valid email address.")
+    .required("Please enter your email address."),
+});
+
+export const resetPasswordSchema = Yup.object({
+  password: Yup.string()
+    .min(6, "Use at least 6 characters.")
+    .required("Please enter a new password."),
+  confirmPassword: Yup.string()
+    .oneOf([Yup.ref("password"), null], "Passwords do not match.")
+    .required("Please confirm your new password."),
+});

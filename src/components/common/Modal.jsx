@@ -1,57 +1,49 @@
-import React, { useEffect } from "react";
+import React from "react";
+import BaseModal from "./BaseModal";
+import ModalContent from "./ModalContent";
+import ModalFooter from "./ModalFooter";
+import ModalHeader from "./ModalHeader";
 
+/**
+ * Convenience wrapper around BaseModal + ModalHeader + ModalContent + ModalFooter.
+ * Existing usages keep working seamlessly; pass `footer` for fixed bottom actions.
+ */
 const Modal = ({
   isOpen,
   title,
+  description,
   onClose,
   children,
+  footer,
+  footerAlign = "end",
+  size = "md",
   closeOnBackdrop = true,
+  closeDisabled = false,
   titleId = "modal-title",
 }) => {
-  useEffect(() => {
-    if (!isOpen) return undefined;
-    const handleKeyDown = (event) => {
-      if (event.key === "Escape" && typeof onClose === "function") {
-        onClose();
-      }
-    };
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [isOpen, onClose]);
-
-  if (!isOpen) return null;
-
-  const handleBackdropClick = (event) => {
-    if (closeOnBackdrop && event.target === event.currentTarget && onClose) {
-      onClose();
-    }
-  };
+  const descriptionId = description ? `${titleId}-desc` : undefined;
 
   return (
-    <div
-      className="modal-backdrop"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby={title ? titleId : undefined}
-      onClick={handleBackdropClick}
+    <BaseModal
+      isOpen={isOpen}
+      onClose={closeDisabled ? undefined : onClose}
+      size={size}
+      closeOnBackdrop={closeOnBackdrop && !closeDisabled}
+      closeOnEscape={!closeDisabled}
+      titleId={titleId}
+      descriptionId={descriptionId}
     >
-      <div className="modal">
-        <div className="modal-head">
-          <h2 id={titleId}>{title}</h2>
-          {onClose && (
-            <button
-              type="button"
-              className="close"
-              aria-label="Close modal"
-              onClick={onClose}
-            >
-              ×
-            </button>
-          )}
-        </div>
-        {children}
-      </div>
-    </div>
+      <ModalHeader
+        title={title}
+        description={description}
+        onClose={closeDisabled ? undefined : onClose}
+        titleId={titleId}
+        descriptionId={descriptionId}
+        disabled={closeDisabled}
+      />
+      <ModalContent>{children}</ModalContent>
+      {footer && <ModalFooter align={footerAlign}>{footer}</ModalFooter>}
+    </BaseModal>
   );
 };
 

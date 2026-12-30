@@ -15,10 +15,22 @@ const DeleteReadingModal = ({
   return (
     <Modal
       isOpen={isOpen}
+      size="sm"
       title="Delete reading?"
-      onClose={loading ? undefined : onCancel}
-      closeOnBackdrop={!loading}
+      description="This action cannot be undone."
+      onClose={onCancel}
+      closeDisabled={loading}
       titleId="delete-reading-title"
+      footer={
+        <>
+          <Button variant="outlined" onClick={onCancel} disabled={loading}>
+            Cancel
+          </Button>
+          <Button variant="danger" onClick={onConfirm} loading={loading}>
+            {loading ? "Deleting..." : "Delete"}
+          </Button>
+        </>
+      }
     >
       {errorMessage && (
         <div className="notice errorbox" role="alert">
@@ -26,26 +38,19 @@ const DeleteReadingModal = ({
         </div>
       )}
 
-      <p className="muted" style={{ margin: "0 0 6px" }}>
+      <p className="muted" style={{ margin: "0 0 8px" }}>
         This reading will be permanently removed from your account.
       </p>
 
       {reading && (
-        <p style={{ margin: "10px 0 0", fontSize: "13px", color: "#344054" }}>
-          <strong>{formatDate(reading.date)}</strong> ·{" "}
-          {formatSlotLabel(reading.slot)} ·{" "}
+        <div className="delete-preview-card">
+          <strong>{formatDate(reading.date)}</strong>
+          <span>·</span>
+          <span>{formatSlotLabel(reading.slot)}</span>
+          <span>·</span>
           <strong>{reading.value} mg/dl</strong>
-        </p>
+        </div>
       )}
-
-      <div className="modal-actions">
-        <Button variant="secondary" onClick={onCancel} disabled={loading}>
-          Cancel
-        </Button>
-        <Button variant="danger" onClick={onConfirm} loading={loading}>
-          {loading ? "Deleting..." : "Delete"}
-        </Button>
-      </div>
     </Modal>
   );
 };

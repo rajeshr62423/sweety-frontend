@@ -1,4 +1,5 @@
 import React from "react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 
 const Pagination = ({
   page = 1,
@@ -26,7 +27,7 @@ const Pagination = ({
           onClick={() => onPageChange(page - 1)}
           disabled={page <= 1}
         >
-          ‹
+          <ChevronLeft size={15} strokeWidth={2} />
         </button>
         <button type="button" className="active" aria-current="page" disabled>
           {page}
@@ -37,7 +38,7 @@ const Pagination = ({
           onClick={() => onPageChange(page + 1)}
           disabled={page >= safeTotalPages}
         >
-          ›
+          <ChevronRight size={15} strokeWidth={2} />
         </button>
       </div>
     </div>

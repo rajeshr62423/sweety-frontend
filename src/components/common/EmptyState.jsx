@@ -1,8 +1,9 @@
 import React from "react";
+import { Activity } from "lucide-react";
 import Button from "./Button";
 
 const EmptyState = ({
-  icon = "♧",
+  icon,
   title = "Nothing here yet",
   description = "",
   actionLabel = "",
@@ -12,7 +13,7 @@ const EmptyState = ({
     <div className="empty">
       <div>
         <div className="empty-icon" aria-hidden="true">
-          {icon}
+          {icon || <Activity size={28} strokeWidth={1.8} />}
         </div>
         <h2>{title}</h2>
         {description && <p>{description}</p>}

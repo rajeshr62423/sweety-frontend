@@ -15,10 +15,12 @@ const Button = ({
     primary: "btn-primary",
     auth: "btn-auth",
     secondary: "btn-secondary",
+    outlined: "btn-outlined",
     danger: "btn-danger",
   }[variant] || "btn-primary";
 
-  const isDarkSpinner = variant === "secondary" || variant === "danger";
+  const isLightSpinner =
+    variant === "danger" || variant === "secondary" || variant === "outlined";
 
   return (
     <button
@@ -30,7 +32,7 @@ const Button = ({
     >
       {loading && (
         <span
-          className={`spinner sm ${isDarkSpinner ? "dark" : ""}`}
+          className={`spinner sm ${isLightSpinner ? "neutral" : "on-primary"}`}
           aria-hidden="true"
         />
       )}

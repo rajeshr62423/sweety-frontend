@@ -1,6 +1,9 @@
 import axiosInstance from "../../services/axios";
 import { extractApiError } from "../../utils/errorUtils";
 import {
+  getAnalyticsReadingsError,
+  getAnalyticsReadingsRequest,
+  getAnalyticsReadingsResponse,
   getDailyReportError,
   getDailyReportRequest,
   getDailyReportResponse,
@@ -110,4 +113,25 @@ export const getAllReportsApi = (date) => (dispatch) => {
     dispatch(getMtdReportApi(date)),
     dispatch(getMonthlyReportApi(date)),
   ]);
+};
+
+export const getAnalyticsReadingsApi = ({ startDate, endDate } = {}) => async (dispatch) => {
+  const params = { count: "all", sort: "date", order: "ASC" };
+  if (startDate) params.startDate = startDate;
+  if (endDate) params.endDate = endDate;
+
+  dispatch(getAnalyticsReadingsRequest(params));
+  try {
+    const response = await axiosInstance.get("/readings", { params });
+    const rows = Array.isArray(response.data?.data) ? response.data.data : [];
+    dispatch(getAnalyticsReadingsResponse(rows));
+    return { ok: true, data: rows };
+  } catch (error) {
+    const parsedError = extractApiError(
+      error,
+      "Unable to load analytics readings."
+    );
+    dispatch(getAnalyticsReadingsError(parsedError));
+    return { ok: false, error: parsedError };
+  }
 };

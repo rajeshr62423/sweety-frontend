@@ -59,3 +59,23 @@ export const getMonthlyReportError = (payload) => ({
 export const getMonthlyReportResponseClear = () => ({
   type: ReportsTypes.GET_MONTHLY_REPORT_RESPONSE_CLEAR,
 });
+
+// Analytics Readings Range (powers interactive charts)
+export const getAnalyticsReadingsRequest = (params) => ({
+  type: ReportsTypes.GET_ANALYTICS_READINGS_REQUEST,
+  payload: params,
+});
+
+export const getAnalyticsReadingsResponse = (payload) => ({
+  type: ReportsTypes.GET_ANALYTICS_READINGS_RESPONSE,
+  payload,
+});
+
+export const getAnalyticsReadingsError = (payload) => ({
+  type: ReportsTypes.GET_ANALYTICS_READINGS_ERROR,
+  payload,
+});
+
+export const getAnalyticsReadingsResponseClear = () => ({
+  type: ReportsTypes.GET_ANALYTICS_READINGS_RESPONSE_CLEAR,
+});
