@@ -103,7 +103,12 @@ Send the enum value in API payloads; the UI displays the friendly label:
 - `AFTER_LUNCH` → After lunch
 - `AFTER_DINNER` → After dinner
 
-## Screenshots
+## Demo Video & Screenshots
+
+### Silent Walkthrough Video (`1280×720`, WebM — No Audio)
+A live silent walkthrough covering the brand splash reveal, login with password visibility toggle & theme switch, Readings dashboard, RTL filter drawer, sidebar collapse/expand, `Export Ready` dialog, header `Ctrl + K` Quick Search, interactive **Reports & Analytics** charts (Light & Dark), and the themed Lottie 404 page:
+
+- [Watch / Download `sweety-demo.webm` (~8.3 MB)](./screenshots/sweety-demo.webm)
 
 ### Authentication (Header-Free `AuthLayout`)
 
